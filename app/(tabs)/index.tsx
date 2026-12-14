@@ -13,7 +13,6 @@ import {
   Habit,
   getDoneForDate,
   incrementDoneForDate,
-  incrementDoneToday,
   getStreak,
   archiveHabit,
   archiveExpiredHabits,
@@ -38,7 +37,6 @@ import { Avatar, useProfile } from "../../src/modules/profile";
 const SCREEN_W = Dimensions.get("window").width - 32; // minus paddingHorizontal
 const WEEKS_BEFORE = 12;
 const WEEKS_AFTER = 12;
-const TOTAL_WEEKS = WEEKS_BEFORE + 1 + WEEKS_AFTER; // 25 weeks
 
 function getMondayOfWeek(base: Date): Date {
   const d = new Date(base);
@@ -323,7 +321,7 @@ export default function Index() {
   const [reorderMode, setReorderMode] = useState(false);
 
   const today = useMemo(() => new Date(), []);
-  const weeks = useMemo(() => generateWeeks(today), []);
+  const weeks = useMemo(() => generateWeeks(today), [today]);
 
   const load = useCallback(() => {
     (async () => {

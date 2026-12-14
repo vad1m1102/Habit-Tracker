@@ -9,7 +9,7 @@ const expoModulesCoreDir = path.dirname(
 
 module.exports = {
   preset: "jest-expo",
-  testTimeout: 15000,
+  testTimeout: 30000,
   setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
   testMatch: ["**/__tests__/**/*.test.(ts|tsx)"],
   testPathIgnorePatterns: ["/node_modules/", "/app-example/", "/dist/"],

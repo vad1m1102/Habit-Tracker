@@ -11,7 +11,7 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { Ionicons } from "@expo/vector-icons";
@@ -56,7 +56,6 @@ export function EditProfileScreen({
     control,
     handleSubmit,
     reset,
-    watch,
     setValue,
     setError,
     formState: { errors, isDirty, isValid },
@@ -78,8 +77,8 @@ export function EditProfileScreen({
     }
   }, [profile, isDirty, reset]);
 
-  const bioValue = watch("bio") ?? "";
-  const birthDateValue = watch("birthDate") ?? "";
+  const bioValue = useWatch({ control, name: "bio" }) ?? "";
+  const birthDateValue = useWatch({ control, name: "birthDate" }) ?? "";
 
   const submitChanges = useCallback(
     async (values: ProfileFormValues): Promise<boolean> => {

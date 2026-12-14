@@ -5,7 +5,6 @@ import {
     StyleSheet,
     ScrollView,
     Dimensions,
-    Modal,
 } from "react-native";
 import Svg, { Circle as SvgCircle } from "react-native-svg";
 import { useFocusEffect } from "expo-router";
@@ -185,7 +184,7 @@ function Heatmap({
     const monthLabels: string[] = [];
     let lastMonth = -1;
     weeks.forEach((week) => {
-        const [y, m] = week[0].split("-").map(Number);
+        const [, m] = week[0].split("-").map(Number);
         if (m !== lastMonth) {
             monthLabels.push(SHORT_MONTHS[m - 1]);
             lastMonth = m;
@@ -193,7 +192,7 @@ function Heatmap({
     });
 
     const formatDate = (iso: string) => {
-        const [y, m, d] = iso.split("-").map(Number);
+        const [, m, d] = iso.split("-").map(Number);
         return `${d} ${SHORT_MONTHS[m - 1]}`;
     };
 
@@ -539,7 +538,6 @@ export default function Analytics() {
             const dayDone = allDone[dateISO] ?? {};
             const count = Object.values(dayDone).filter((v) => v > 0).length;
             data.push(count);
-            const [, , d] = dateISO.split("-");
             labels.push(SHORT_DAYS[(new Date(dateISO).getDay() + 6) % 7].substring(0, 2));
         }
         return { data, labels };

@@ -7,6 +7,7 @@ const isWeb = Platform.OS === "web";
 let Notifications: typeof import("expo-notifications") | null = null;
 
 if (!isWeb) {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     Notifications = require("expo-notifications");
     Notifications!.setNotificationHandler({
         handleNotification: async () => ({

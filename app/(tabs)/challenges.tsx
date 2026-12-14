@@ -383,7 +383,7 @@ export default function ChallengesScreen() {
                   maxLength={40}
                 />
 
-                <Text style={[styles.modalLabel, { color: c.sub }]}>Опис (необов'язково)</Text>
+                <Text style={[styles.modalLabel, { color: c.sub }]}>Опис (необовʼязково)</Text>
                 <TextInput
                   style={[styles.input, { backgroundColor: c.surface, color: c.text, borderColor: c.border }]}
                   placeholder="Деталі виклику"

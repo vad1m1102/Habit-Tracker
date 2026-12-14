@@ -446,7 +446,7 @@ export default function AchievementsScreen() {
                 maxLength={30}
               />
 
-              <Text style={[styles.modalLabel, { color: c.sub }]}>Опис (необов'язково)</Text>
+              <Text style={[styles.modalLabel, { color: c.sub }]}>Опис (необовʼязково)</Text>
               <TextInput
                 style={[styles.input, { backgroundColor: c.surface, color: c.text, borderColor: c.border }]}
                 placeholder="Коротко про досягнення"

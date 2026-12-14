@@ -30,6 +30,7 @@ import DraggableFlatList, {
   ScaleDecorator,
   RenderItemParams,
 } from "react-native-draggable-flatlist";
+import { Avatar, useProfile } from "../../src/modules/profile";
 
 
 
@@ -313,6 +314,7 @@ function HabitCard({
 
 export default function Index() {
   const c = useTheme();
+  const { profile, avatarFullUri } = useProfile();
   const [habits, setHabits] = useState<Habit[]>([]);
   const [done, setDone] = useState<Record<string, number>>({});
   const [streaks, setStreaks] = useState<Record<string, number>>({});
@@ -460,8 +462,32 @@ export default function Index() {
                 Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
                 router.push("/profile");
               }}
+              accessibilityRole="button"
+              accessibilityLabel={
+                profile
+                  ? `Відкрити профіль: ${profile.displayName}`
+                  : "Відкрити профіль"
+              }
             >
-              <Ionicons name="person-circle-outline" size={24} color={c.text} />
+              {profile ? (
+                <Avatar
+                  uri={avatarFullUri}
+                  displayName={profile.displayName}
+                  size={34}
+                  colors={{
+                    bg: c.bg,
+                    card: c.card,
+                    surface: c.surface,
+                    text: c.text,
+                    sub: c.sub,
+                    accent: c.accent,
+                    danger: c.danger,
+                    border: c.border,
+                  }}
+                />
+              ) : (
+                <Ionicons name="person-circle-outline" size={24} color={c.text} />
+              )}
             </Pressable>
           </View>
         </View>

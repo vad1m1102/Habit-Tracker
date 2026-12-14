@@ -1,7 +1,8 @@
 import { Stack } from "expo-router";
-import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { StatusBar } from "expo-status-bar";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { ThemeProvider, useThemeContext } from "../src/context/ThemeContext";
+import { ProfileProvider } from "../src/modules/profile";
 
 function InnerLayout() {
   const { colors: c, mode } = useThemeContext();
@@ -38,6 +39,12 @@ function InnerLayout() {
           }}
         />
         <Stack.Screen
+          name="edit-profile"
+          options={{
+            animation: "slide_from_right",
+          }}
+        />
+        <Stack.Screen
           name="settings"
           options={{
             animation: "slide_from_right",
@@ -63,7 +70,9 @@ function InnerLayout() {
 export default function RootLayout() {
   return (
     <ThemeProvider>
-      <InnerLayout />
+      <ProfileProvider>
+        <InnerLayout />
+      </ProfileProvider>
     </ThemeProvider>
   );
 }

@@ -47,8 +47,6 @@
       "expo-notifications",
       "expo-image-picker",
       "expo-font",
-      "expo-image",
-      "expo-status-bar",
       "expo-web-browser"
     ],
     "experiments": {

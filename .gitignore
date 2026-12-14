@@ -36,6 +36,8 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
+coverage/
+
 app-example
 
 # generated native folders

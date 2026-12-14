@@ -55,8 +55,19 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void refreshProfile();
-  }, [refreshProfile]);
+    let active = true;
+    void (async () => {
+      const res = await getProfile();
+      if (!active) return;
+      if (res.ok) {
+        setProfile(res.data);
+      }
+      setIsLoading(false);
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleCreate = useCallback(async (input: CreateProfileInput): Promise<Result<Profile>> => {
     setIsSaving(true);

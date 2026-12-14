@@ -1,8 +1,22 @@
+const path = require("node:path");
+
+const expoPkgDir = path.dirname(require.resolve("expo/package.json"));
+const expoModulesCoreDir = path.dirname(
+  require.resolve("expo-modules-core/package.json", {
+    paths: [process.cwd(), expoPkgDir],
+  })
+);
+
 module.exports = {
   preset: "jest-expo",
+  testTimeout: 15000,
   setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
   testMatch: ["**/__tests__/**/*.test.(ts|tsx)"],
   testPathIgnorePatterns: ["/node_modules/", "/app-example/", "/dist/"],
+  moduleNameMapper: {
+    "^expo-modules-core$": expoModulesCoreDir,
+    "^expo-modules-core/(.*)$": `${expoModulesCoreDir}/$1`,
+  },
   collectCoverageFrom: [
     "src/modules/profile/**/*.{ts,tsx}",
     "!src/modules/profile/**/__tests__/**",

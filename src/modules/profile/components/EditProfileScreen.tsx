@@ -453,9 +453,11 @@ export function EditProfileScreen({
 
         <Pressable
           testID="save-profile-button"
-          onPress={handleSubmit(async (values) => {
-            await submitChanges(values);
-          })}
+          onPress={() => {
+            void handleSubmit(async (values) => {
+              await submitChanges(values);
+            })();
+          }}
           disabled={saveDisabled}
           accessibilityRole="button"
           accessibilityState={{ disabled: saveDisabled }}

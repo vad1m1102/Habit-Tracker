@@ -104,6 +104,7 @@ export function Avatar({
         <View
           testID="profile-avatar-loading"
           style={[
+            StyleSheet.absoluteFill,
             styles.loadingOverlay,
             { borderRadius: radius },
           ]}
@@ -181,7 +182,6 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   loadingOverlay: {
-    ...StyleSheet.absoluteFillObject,
     backgroundColor: "rgba(0,0,0,0.45)",
     alignItems: "center",
     justifyContent: "center",

@@ -1,21 +1,21 @@
-import React, { useState, useCallback } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import {
-  View,
-  Text,
-  StyleSheet,
-  FlatList,
-  TouchableOpacity,
-  Modal,
-  TextInput,
-  Alert,
   ActivityIndicator,
+  Alert,
+  FlatList,
+  Modal,
   ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useFocusEffect } from "expo-router";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useTheme } from "../../src/ui/useTheme";
 import SwipeTabs from "../../src/ui/SwipeTabs";
+import { useTheme } from "../../src/ui/useTheme";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 type Challenge = {
@@ -30,6 +30,8 @@ type Challenge = {
 };
 
 const CHALLENGES_KEY = "challenges:v1";
+
+const generateChallengeId = () => `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
 function todayISO() {
@@ -98,7 +100,7 @@ const TEMPLATES: Template[] = [
   },
 ];
 
-const EMOJI_OPTIONS = ["🏃","💪","📚","🧘","💧","🥗","🌅","🎯","✍️","🚴","🏊","🎨","🌱","🍎","🛌","🧩"];
+const EMOJI_OPTIONS = ["🏃", "💪", "📚", "🧘", "💧", "🥗", "🌅", "🎯", "✍️", "🚴", "🏊", "🎨", "🌱", "🍎", "🛌", "🧩"];
 
 // ── Component ──────────────────────────────────────────────────────────────────
 export default function ChallengesScreen() {
@@ -136,7 +138,7 @@ export default function ChallengesScreen() {
   const saveChallenge = async (data: Omit<Challenge, "id" | "createdAt" | "completed">) => {
     const ch: Challenge = {
       ...data,
-      id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+      id: generateChallengeId(),
       createdAt: new Date().toISOString(),
       completed: false,
     };
